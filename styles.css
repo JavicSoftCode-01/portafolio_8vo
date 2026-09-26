@@ -745,6 +745,7 @@ html:not(.dark) .dropdown-item:focus-visible {
   box-shadow: var(--shadow-sm);
   margin-bottom: var(--space-lg);
   border: 1px solid rgba(255, 255, 255, 0.05);
+  max-width: 100%;
 }
 
 html:not(.dark) .availability-pill {
@@ -794,22 +795,25 @@ html:not(.dark) .availability-pill {
 
 .availability-text {
   font-family: var(--font-code);
-  font-size: var(--text-label-tech);
+  font-size: clamp(0.58rem, 2.4vw, var(--text-label-tech));
   line-height: var(--text-label-tech-lh);
   color: var(--color-secondary);
   text-transform: uppercase;
-  letter-spacing: var(--text-label-tech-ls);
+  letter-spacing: 0.04em;
   font-weight: 600;
+  white-space: normal;
 }
 
 .hero-title {
   font-family: var(--font-heading);
-  font-size: var(--text-headline-lg);
+  font-size: clamp(1.85rem, 7vw, var(--text-headline-lg));
   line-height: 1.15;
   letter-spacing: var(--text-display-hero-ls);
   font-weight: 800;
   color: var(--color-on-surface);
   margin-bottom: var(--space-md);
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 @media (min-width: 768px) {
@@ -3962,6 +3966,37 @@ html:not(.dark) .badge-tech-pill {
   font-size: 1rem;
 }
 
+@media (max-width: 767px) {
+  .hero-visual {
+    margin-top: var(--space-xl);
+  }
+
+  .portrait-card {
+    max-width: min(100%, 20.5rem);
+    margin: 0 auto;
+  }
+
+  .chip-experience {
+    left: 0;
+  }
+
+  .chip-discipline {
+    right: 0;
+  }
+
+  .hero-tech-carousel-wrapper {
+    max-width: 100%;
+  }
+
+  .footer-nav-col {
+    transform: translateX(-5%);
+  }
+
+  .footer-social-col {
+    transform: translateX(-5%);
+  }
+}
+
 @media (max-width: 480px) {
   .container {
     padding-left: var(--space-md);
@@ -3969,8 +4004,10 @@ html:not(.dark) .badge-tech-pill {
   }
 
   .hero-title {
-    font-size: 2.125rem;
+    font-size: clamp(1.65rem, 6.8vw, 1.95rem);
     line-height: 1.15;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
 
   .section-title {
@@ -3978,13 +4015,21 @@ html:not(.dark) .badge-tech-pill {
   }
 
   .hero-actions {
+    display: flex;
     flex-direction: column;
+    align-items: stretch;
     width: 100%;
+    gap: var(--space-sm);
   }
 
   .hero-actions .btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .version-badge {
+    align-self: center;
+    margin-top: var(--space-2xs);
   }
 
   .projects-header-row {
