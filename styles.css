@@ -214,6 +214,15 @@ section[id] {
   transition: background-color var(--transition-normal), border-color var(--transition-normal);
 }
 
+.site-header .container {
+  max-width: min(1200px, 94vw);
+  transition: max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1), padding 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.design-system-active .site-header .container {
+  max-width: min(1320px, 96vw);
+}
+
 html:not(.dark) .site-header {
   background-color: rgba(249, 250, 251, 0.85);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
@@ -225,19 +234,21 @@ html:not(.dark) .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: clamp(0.75rem, 1.5vw, var(--space-lg));
 }
 
 .brand-group {
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
+  white-space: nowrap;
   transition: opacity var(--transition-fast);
 }
 
@@ -281,34 +292,47 @@ html:not(.dark) .monogram-box {
   font-weight: 700;
   color: var(--color-on-surface);
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .primary-nav {
   display: none;
+  flex-shrink: 1;
 }
 
 @media (min-width: 1024px) {
   .primary-nav {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
 .nav-list {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: clamp(0.35rem, 0.85vw, 1.25rem);
+  flex-wrap: nowrap;
+}
+
+.nav-item {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .nav-link {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0.45rem clamp(0.5rem, 0.75vw, 0.95rem);
   font-family: var(--font-body);
-  font-size: var(--text-body-sm);
+  font-size: clamp(0.8125rem, 0.85vw, var(--text-body-sm));
   font-weight: 500;
   color: var(--color-on-surface-variant);
   border-radius: var(--radius-md);
   border: 1px solid transparent;
-  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), padding 0.35s ease;
 }
 
 .nav-link:hover {
@@ -339,7 +363,9 @@ html:not(.dark) .nav-link[aria-current="page"] {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: clamp(0.35rem, 0.6vw, var(--space-sm));
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .theme-toggle-btn {
@@ -397,7 +423,9 @@ html:not(.dark) .icon-dark {
   text-decoration-color: var(--color-primary);
   letter-spacing: 0.02em;
   user-select: none;
-  padding: 0 var(--space-xs);
+  padding: 0 var(--space-2xs);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 @media (min-width: 640px) {
@@ -1446,6 +1474,7 @@ html:not(.dark) .skills-card {
   justify-content: space-between;
   align-items: center;
   margin-bottom: var(--space-2xs);
+  gap: var(--space-xs);
 }
 
 .skill-name {
@@ -1454,6 +1483,9 @@ html:not(.dark) .skills-card {
   line-height: var(--text-label-tech-lh);
   color: var(--color-on-surface);
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
 }
 
 .skill-percentage {
@@ -2040,16 +2072,25 @@ html:not(.dark) .project-actions-row {
 .badge-mini-cert {
   display: inline-flex;
   align-items: center;
-  margin-left: var(--space-2xs);
+  margin-left: 0.35rem;
   padding: 1px 6px;
   border-radius: var(--radius-full);
   font-family: var(--font-code);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 600;
   color: var(--color-secondary);
   background-color: rgba(76, 215, 246, 0.12);
   border: 1px solid rgba(76, 215, 246, 0.25);
   vertical-align: middle;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+html:not(.dark) .badge-mini-cert {
+  color: #0284c7;
+  background-color: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.25);
 }
 
 .certifications-section {
