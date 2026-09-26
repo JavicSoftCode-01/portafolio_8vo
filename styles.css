@@ -1375,13 +1375,13 @@ html:not(.dark) .quote-text {
 .skills-section {
   position: relative;
   background-color: var(--color-surface);
-  padding-top: var(--space-2xl);
+  padding-top: var(--space-xl);
   padding-bottom: var(--space-2xl);
 }
 
 @media (min-width: 1024px) {
   .skills-section {
-    padding-top: var(--space-3xl);
+    padding-top: var(--space-xl);
     padding-bottom: var(--space-3xl);
   }
 }
@@ -1793,7 +1793,7 @@ html:not(.dark) .competency-desc {
 .projects-section {
   position: relative;
   background-color: var(--color-surface-container-lowest);
-  padding-top: var(--space-2xl);
+  padding-top: var(--space-xl);
   padding-bottom: var(--space-2xl);
   border-top: 1px solid rgba(255, 255, 255, 0.04);
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
@@ -1805,7 +1805,7 @@ html:not(.dark) .projects-section {
 
 @media (min-width: 1024px) {
   .projects-section {
-    padding-top: var(--space-3xl);
+    padding-top: var(--space-xl);
     padding-bottom: var(--space-3xl);
   }
 }
@@ -2088,14 +2088,20 @@ html:not(.dark) .project-actions-row {
 /* --- 11. Sistema de Diseño (Design System Guide) Section --- */
 .design-system-section {
   position: relative;
-  background-color: var(--color-surface);
-  padding-top: var(--space-2xl);
+  background-color: var(--color-surface-container-lowest);
+  padding-top: var(--space-xl);
   padding-bottom: var(--space-2xl);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+html:not(.dark) .design-system-section {
+  border-color: rgba(0, 0, 0, 0.06);
 }
 
 @media (min-width: 1024px) {
   .design-system-section {
-    padding-top: var(--space-3xl);
+    padding-top: var(--space-xl);
     padding-bottom: var(--space-3xl);
   }
 }
@@ -2103,8 +2109,8 @@ html:not(.dark) .project-actions-row {
 .ds-header-block {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
-  margin-bottom: var(--space-3xl);
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
 }
 
 .ds-badge-row {
@@ -2206,8 +2212,12 @@ html:not(.dark) .ds-metrics-box {
 .ds-submodule {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
-  margin-top: var(--space-4xl);
+  gap: var(--space-lg);
+  margin-top: var(--space-2xl);
+}
+
+.ds-submodule:first-of-type {
+  margin-top: var(--space-lg);
 }
 
 .submodule-header {
@@ -2924,13 +2934,13 @@ html:not(.dark) .component-demo-box {
 .contact-section {
   position: relative;
   background-color: var(--color-surface);
-  padding-top: var(--space-2xl);
+  padding-top: var(--space-xl);
   padding-bottom: var(--space-2xl);
 }
 
 @media (min-width: 1024px) {
   .contact-section {
-    padding-top: var(--space-3xl);
+    padding-top: var(--space-xl);
     padding-bottom: var(--space-3xl);
   }
 }
