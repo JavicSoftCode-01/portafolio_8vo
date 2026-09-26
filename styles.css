@@ -1514,12 +1514,30 @@ html:not(.dark) .tech-chips-group {
   font-size: var(--text-label-tech);
   letter-spacing: 0.02em;
   font-weight: 500;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all var(--transition-fast);
 }
 
 .tech-chip:hover {
   background-color: var(--color-surface-bright);
   color: var(--color-on-surface);
+  border-color: rgba(192, 193, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+html:not(.dark) .tech-chip {
+  background-color: #e2e8f0;
+  color: #1e293b;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+html:not(.dark) .tech-chip:hover {
+  background-color: #cbd5e1;
+  color: #0f172a;
+  border-color: rgba(79, 70, 229, 0.4);
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.12);
+  transform: translateY(-1px);
 }
 
 .competencies-panel {
