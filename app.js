@@ -9,7 +9,8 @@
   // Application State Hub
   const AppState = {
     reducedMotion: false,
-    theme: 'dark'
+    theme: 'dark',
+    isDesignSystemUnlocked: false
   };
 
   /**
@@ -171,7 +172,8 @@
         event.preventDefault();
         setDropdownState(false);
 
-        // Make Design System visible in navbar
+        // Explicitly unlock and reveal Design System in navbar
+        AppState.isDesignSystemUnlocked = true;
         if (designSystemNavItem) {
           designSystemNavItem.style.display = '';
         }
@@ -208,8 +210,9 @@
       });
     }
 
-    // Hide Design System from navbar when any other link or logo is clicked
+    // Hide and lock Design System from navbar when any other link or logo is clicked
     const hideDesignSystem = () => {
+      AppState.isDesignSystemUnlocked = false;
       if (designSystemNavItem) {
         designSystemNavItem.style.display = 'none';
       }
@@ -732,13 +735,18 @@
     const designSystemNavItem = document.getElementById('nav-item-design-system');
 
     const setActiveLink = (currentId) => {
-      // Dynamic visibility of Sistema de Diseño: visible ONLY when user is at #sistema-de-diseno
-      if (designSystemNavItem) {
-        if (currentId === 'sistema-de-diseno') {
-          designSystemNavItem.style.display = '';
-        } else {
-          designSystemNavItem.style.display = 'none';
+      // Dynamic visibility of Sistema de Diseño: ONLY visible if explicitly unlocked
+      if (currentId === 'sistema-de-diseno') {
+        if (!AppState.isDesignSystemUnlocked) {
+          // Guard: if traveling past or scrolling without explicit intent, keep hidden & do not highlight
+          if (designSystemNavItem) designSystemNavItem.style.display = 'none';
+          return;
         }
+        if (designSystemNavItem) designSystemNavItem.style.display = '';
+      } else {
+        // Relock immediately when leaving or when in any regular section
+        AppState.isDesignSystemUnlocked = false;
+        if (designSystemNavItem) designSystemNavItem.style.display = 'none';
       }
 
       navLinks.forEach((link) => {
@@ -777,8 +785,10 @@
       const fullHeight = document.documentElement.scrollHeight;
 
       if (window.scrollY < 120) {
+        AppState.isDesignSystemUnlocked = false;
         setActiveLink(sections[0].id);
       } else if (scrollPos >= fullHeight - 60) {
+        AppState.isDesignSystemUnlocked = false;
         const lastSection = sections[sections.length - 1];
         if (lastSection) setActiveLink(lastSection.id);
       }
@@ -789,7 +799,12 @@
       link.addEventListener('click', () => {
         const href = link.getAttribute('href');
         if (href && href.startsWith('#')) {
-          setActiveLink(href.substring(1));
+          const targetId = href.substring(1);
+          if (targetId !== 'sistema-de-diseno') {
+            AppState.isDesignSystemUnlocked = false;
+            if (designSystemNavItem) designSystemNavItem.style.display = 'none';
+          }
+          setActiveLink(targetId);
         }
       });
     });
