@@ -914,6 +914,118 @@ html:not(.dark) .btn-secondary {
   color: var(--color-primary);
 }
 
+.hero-tech-carousel-wrapper {
+  margin-top: var(--space-xl);
+  width: 100%;
+  max-width: 100%;
+}
+
+.tech-carousel-header {
+  margin-bottom: var(--space-xs);
+}
+
+.tech-carousel-tag {
+  font-family: var(--font-code);
+  font-size: var(--text-label-tech);
+  letter-spacing: var(--text-label-tech-ls);
+  color: var(--color-outline);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.tech-carousel-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.35rem 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+.tech-carousel-track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: max-content;
+  animation: techCarouselScroll 38s linear infinite;
+  will-change: transform;
+}
+
+.hero-tech-carousel-wrapper:hover .tech-carousel-track {
+  animation-play-state: paused;
+}
+
+@keyframes techCarouselScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tech-chip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-container-high);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: default;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.tech-chip-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(192, 193, 255, 0.35);
+  background-color: var(--color-surface-container-highest);
+}
+
+html:not(.dark) .tech-chip-item {
+  background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+html:not(.dark) .tech-chip-item:hover {
+  border-color: rgba(79, 70, 229, 0.3);
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.1);
+}
+
+.tech-chip-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.tech-chip-text {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  letter-spacing: 0.02em;
+}
+
+.tech-icon-monochrome {
+  filter: brightness(0) invert(0.92);
+}
+
+html:not(.dark) .tech-icon-monochrome {
+  filter: brightness(0) invert(0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-carousel-track {
+    animation: none;
+    overflow-x: auto;
+  }
+}
+
 .hero-visual {
   position: relative;
   display: flex;
