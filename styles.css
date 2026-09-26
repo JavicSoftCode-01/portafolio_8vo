@@ -8,6 +8,7 @@
 
 html {
   font-size: 16px;
+  overflow-x: hidden;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   scrollbar-width: thin;
@@ -58,6 +59,7 @@ html:not(.dark) ::-webkit-scrollbar-thumb:hover {
 }
 
 body {
+  overflow-x: hidden;
   font-family: var(--font-body);
   font-size: var(--text-body-md);
   line-height: var(--text-body-md-lh);
@@ -671,13 +673,13 @@ html:not(.dark) .dropdown-item:focus-visible {
   position: relative;
   overflow: hidden;
   padding-top: var(--space-md);
-  padding-bottom: var(--space-3xl);
+  padding-bottom: var(--space-lg);
 }
 
 @media (min-width: 1024px) {
   .hero-section {
     padding-top: var(--space-lg);
-    padding-bottom: var(--space-4xl);
+    padding-bottom: var(--space-2xl);
   }
 }
 
@@ -708,7 +710,7 @@ html:not(.dark) .dropdown-item:focus-visible {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2xl);
   align-items: center;
   position: relative;
@@ -727,6 +729,8 @@ html:not(.dark) .dropdown-item:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  width: 100%;
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
@@ -920,9 +924,10 @@ html:not(.dark) .btn-secondary {
 }
 
 .hero-tech-carousel-wrapper {
-  margin-top: var(--space-xl);
+  margin-top: var(--space-2xl);
   width: 100%;
   max-width: 26rem;
+  min-width: 0;
   position: relative;
   z-index: 2;
 }
@@ -943,6 +948,7 @@ html:not(.dark) .btn-secondary {
 .tech-carousel-viewport {
   position: relative;
   width: 100%;
+  min-width: 0;
   overflow: hidden;
   padding: 0.35rem 0;
   mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
@@ -1039,6 +1045,7 @@ html:not(.dark) .tech-icon-monochrome {
   flex-direction: column;
   align-items: center;
   width: 100%;
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
@@ -3967,8 +3974,19 @@ html:not(.dark) .badge-tech-pill {
 }
 
 @media (max-width: 767px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-content {
+    width: 100%;
+    min-width: 0;
+  }
+
   .hero-visual {
-    margin-top: var(--space-xl);
+    margin-top: var(--space-3xs);
+    width: 100%;
+    min-width: 0;
   }
 
   .portrait-card {
@@ -3985,15 +4003,37 @@ html:not(.dark) .badge-tech-pill {
   }
 
   .hero-tech-carousel-wrapper {
+    width: 100%;
+    min-width: 0;
     max-width: 100%;
   }
 
   .footer-nav-col {
-    transform: translateX(-5%);
+    transform: translateX(5%);
   }
 
   .footer-social-col {
     transform: translateX(-5%);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: var(--space-sm);
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .version-badge {
+    align-self: center;
+    margin-top: var(--space-2xs);
   }
 }
 
