@@ -39,14 +39,20 @@ El portafolio está concebido como una Single Page Application (SPA) con navegac
   - **Aura — Token Studio & Design System**: Ecosistema completo de tokens de diseño, paleta cromática semántica y tipografía escalable.
 - **Detalle de Cada Proyecto**: Año de desarrollo, categoría técnica, resumen de solución, badges de tecnologías y enlaces directos a demos y repositorios.
 
-### 5. Sistema de Diseño en Vivo (`#sistema-de-diseno`)
+### 5. Certificaciones Profesionales (`#certificaciones`) — // 04. Licencias & Certificaciones
+- **Acreditaciones Verificables**:
+  - **Python Essentials 1** (*Cisco Networking Academy & OpenEDG Python Institute*): Sintaxis, semántica, diseño algorítmico, resolución de problemas y Python Standard Library.
+  - **Python Essentials 2** (*Cisco Networking Academy & OpenEDG Python Institute*): Programación Orientada a Objetos (OOP), módulos, paquetes, manejo de excepciones, procesamiento de archivos (I/O) y preparación PCAP.
+- **Verificación Oficial**: Insignias oficiales enlazadas directamente a credenciales emitidas en [Credly](https://www.credly.com).
+
+### 6. Sistema de Diseño en Vivo (`#sistema-de-diseno`)
 - **Módulo de Inspección Técnica**: Sección especializada accesible desde el menú de usuario en la barra de navegación.
 - **Tokens de Color**: Paletas semánticas completas (Primary, Secondary, Tertiary, Neutral, Semantic Support) con valores HEX, RGB, casos de uso y copiado interactivo en un clic.
 - **Jerarquía Tipográfica**: Muestrario de escalas tipográficas con Plus Jakarta Sans, Inter y JetBrains Mono.
 - **Retícula y Espaciado**: Visualización interactiva de la escala de 8 puntos estricta y densidades espaciales.
 - **Primitivas de Interfaz**: Botones, estados de interacción, badges y componentes base documentados.
 
-### 6. Contacto (`#contacto`) — // 04. Conectemos
+### 7. Contacto (`#contacto`) — // 05. Conectemos
 - **Formulario Interactivo**: Campos para nombre, correo profesional, tipo de proyecto y mensaje, con validaciones accesibles en tiempo real.
 - **Canales Directos**: Enlaces directos a correo electrónico (`javicsoftcode@gmail.com`) y mensajería instantánea (WhatsApp).
 - **Pie de Página**: Enlaces a perfiles en redes profesionales (GitHub, LinkedIn, Twitter/X, Dribbble) y año dinámico de actualización.

@@ -672,6 +672,7 @@
 
     const designSystemNavItem = document.getElementById('nav-item-design-system');
     const designSystemSection = document.getElementById('sistema-de-diseno');
+    const certificacionesSection = document.getElementById('certificaciones');
     const proyectosSection = document.getElementById('proyectos');
     const contactoSection = document.getElementById('contacto');
 
@@ -689,16 +690,17 @@
       if (AppState.isDesignSystemUnlocked) {
 
         if (AppState.hasArrivedAtDesignSystem) {
+          const certificacionesCoverage = getViewportCoverageRatio(certificacionesSection);
           const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
           const contactoCoverage = getViewportCoverageRatio(contactoSection);
 
-          if (proyectosCoverage > 0.80 || contactoCoverage > 0.80) {
+          if (certificacionesCoverage > 0.80 || proyectosCoverage > 0.80 || contactoCoverage > 0.80) {
             AppState.isDesignSystemUnlocked = false;
             AppState.hasArrivedAtDesignSystem = false;
             document.body.classList.remove('design-system-active');
             if (designSystemNavItem) designSystemNavItem.style.display = 'none';
             if (designSystemSection) designSystemSection.style.display = 'none';
-            currentId = proyectosCoverage > 0.80 ? 'proyectos' : 'contacto';
+            currentId = contactoCoverage > 0.80 ? 'contacto' : (certificacionesCoverage > 0.80 ? 'certificaciones' : 'proyectos');
           } else {
             document.body.classList.add('design-system-active');
             if (designSystemNavItem) designSystemNavItem.style.display = '';
@@ -758,10 +760,19 @@
       const fullHeight = document.documentElement.scrollHeight;
 
       if (AppState.isDesignSystemUnlocked && AppState.hasArrivedAtDesignSystem) {
+        const certificacionesCoverage = getViewportCoverageRatio(certificacionesSection);
         const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
         const contactoCoverage = getViewportCoverageRatio(contactoSection);
 
-        if (proyectosCoverage > 0.80) {
+        if (certificacionesCoverage > 0.80) {
+          AppState.isDesignSystemUnlocked = false;
+          AppState.hasArrivedAtDesignSystem = false;
+          document.body.classList.remove('design-system-active');
+          if (designSystemNavItem) designSystemNavItem.style.display = 'none';
+          if (designSystemSection) designSystemSection.style.display = 'none';
+          setActiveLink('certificaciones');
+          return;
+        } else if (proyectosCoverage > 0.80) {
           AppState.isDesignSystemUnlocked = false;
           AppState.hasArrivedAtDesignSystem = false;
           document.body.classList.remove('design-system-active');
