@@ -10,7 +10,8 @@
   const AppState = {
     reducedMotion: false,
     theme: 'dark',
-    isDesignSystemUnlocked: false
+    isDesignSystemUnlocked: false,
+    hasArrivedAtDesignSystem: false
   };
 
   /**
@@ -182,6 +183,7 @@
 
         // Explicitly unlock and reveal Design System SECTION and NAVBAR item
         AppState.isDesignSystemUnlocked = true;
+        AppState.hasArrivedAtDesignSystem = false;
         if (designSystemSection) {
           designSystemSection.style.display = '';
         }
@@ -218,12 +220,20 @@
             window.location.hash = '#sistema-de-diseno';
           }
         }
+
+        // Arrival safety timeout (marks arrived once transit completes)
+        setTimeout(() => {
+          if (AppState.isDesignSystemUnlocked) {
+            AppState.hasArrivedAtDesignSystem = true;
+          }
+        }, 1000);
       });
     }
 
     // Hide and lock Design System SECTION & NAVBAR when any other link or logo is clicked
     const hideDesignSystem = () => {
       AppState.isDesignSystemUnlocked = false;
+      AppState.hasArrivedAtDesignSystem = false;
       if (designSystemNavItem) {
         designSystemNavItem.style.display = 'none';
       }
@@ -766,18 +776,24 @@
 
     const setActiveLink = (currentId) => {
       if (AppState.isDesignSystemUnlocked) {
-        // While unlocked, verify if adjacent sections occupy > 80% of viewport
-        const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
-        const contactoCoverage = getViewportCoverageRatio(contactoSection);
+        // Only evaluate threshold exits after the user has actually arrived at the section
+        if (AppState.hasArrivedAtDesignSystem) {
+          const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
+          const contactoCoverage = getViewportCoverageRatio(contactoSection);
 
-        // Only hide and lock if adjacent section visibility exceeds 80%
-        if (proyectosCoverage > 0.80 || contactoCoverage > 0.80) {
-          AppState.isDesignSystemUnlocked = false;
-          if (designSystemNavItem) designSystemNavItem.style.display = 'none';
-          if (designSystemSection) designSystemSection.style.display = 'none';
-          currentId = proyectosCoverage > 0.80 ? 'proyectos' : 'contacto';
+          if (proyectosCoverage > 0.80 || contactoCoverage > 0.80) {
+            AppState.isDesignSystemUnlocked = false;
+            AppState.hasArrivedAtDesignSystem = false;
+            if (designSystemNavItem) designSystemNavItem.style.display = 'none';
+            if (designSystemSection) designSystemSection.style.display = 'none';
+            currentId = proyectosCoverage > 0.80 ? 'proyectos' : 'contacto';
+          } else {
+            if (designSystemNavItem) designSystemNavItem.style.display = '';
+            if (designSystemSection) designSystemSection.style.display = '';
+            currentId = 'sistema-de-diseno';
+          }
         } else {
-          // Preserve Sistema de Diseño visible and active while user browses around it
+          // In transit towards Sistema de Diseño: keep open and active
           if (designSystemNavItem) designSystemNavItem.style.display = '';
           if (designSystemSection) designSystemSection.style.display = '';
           currentId = 'sistema-de-diseno';
@@ -813,6 +829,9 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
+          if (entry.target.id === 'sistema-de-diseno') {
+            AppState.hasArrivedAtDesignSystem = true;
+          }
           setActiveLink(entry.target.id);
         }
       });
@@ -825,19 +844,21 @@
       const scrollPos = window.scrollY + window.innerHeight;
       const fullHeight = document.documentElement.scrollHeight;
 
-      if (AppState.isDesignSystemUnlocked) {
+      if (AppState.isDesignSystemUnlocked && AppState.hasArrivedAtDesignSystem) {
         const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
         const contactoCoverage = getViewportCoverageRatio(contactoSection);
 
-        // Only lock and hide if user scrolled > 80% into adjacent sections
+        // Only lock and hide if user scrolled > 80% into adjacent sections AFTER arriving
         if (proyectosCoverage > 0.80) {
           AppState.isDesignSystemUnlocked = false;
+          AppState.hasArrivedAtDesignSystem = false;
           if (designSystemNavItem) designSystemNavItem.style.display = 'none';
           if (designSystemSection) designSystemSection.style.display = 'none';
           setActiveLink('proyectos');
           return;
         } else if (contactoCoverage > 0.80) {
           AppState.isDesignSystemUnlocked = false;
+          AppState.hasArrivedAtDesignSystem = false;
           if (designSystemNavItem) designSystemNavItem.style.display = 'none';
           if (designSystemSection) designSystemSection.style.display = 'none';
           setActiveLink('contacto');
