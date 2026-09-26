@@ -719,6 +719,7 @@ html:not(.dark) .dropdown-item:focus-visible {
   .hero-grid {
     grid-template-columns: repeat(12, 1fr);
     gap: var(--space-2xl);
+    align-items: start;
   }
 }
 
@@ -917,7 +918,9 @@ html:not(.dark) .btn-secondary {
 .hero-tech-carousel-wrapper {
   margin-top: var(--space-xl);
   width: 100%;
-  max-width: 100%;
+  max-width: 26rem;
+  position: relative;
+  z-index: 2;
 }
 
 .tech-carousel-header {
@@ -1029,7 +1032,7 @@ html:not(.dark) .tech-icon-monochrome {
 .hero-visual {
   position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
   width: 100%;
 }
@@ -1037,6 +1040,7 @@ html:not(.dark) .tech-icon-monochrome {
 @media (min-width: 1024px) {
   .hero-visual {
     grid-column: span 5;
+    margin-top: 3.5rem;
   }
 }
 
