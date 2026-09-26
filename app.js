@@ -130,11 +130,19 @@
     const profileBtn = document.getElementById('profile-menu-btn');
     const profileMenu = document.getElementById('profile-dropdown-menu');
     const designSystemNavItem = document.getElementById('nav-item-design-system');
+    const designSystemSection = document.getElementById('sistema-de-diseno');
     const dropdownDesignSystemLink = document.getElementById('dropdown-link-design-system');
     const navLinks = document.querySelectorAll('.nav-link');
     const brandLink = document.querySelector('.brand-link');
 
     if (!profileBtn || !profileMenu) return;
+
+    // Handle direct URL hash landing on #sistema-de-diseno
+    if (window.location.hash === '#sistema-de-diseno') {
+      AppState.isDesignSystemUnlocked = true;
+      if (designSystemSection) designSystemSection.style.display = '';
+      if (designSystemNavItem) designSystemNavItem.style.display = '';
+    }
 
     const setDropdownState = (isOpen) => {
       profileBtn.setAttribute('aria-expanded', String(isOpen));
@@ -172,8 +180,11 @@
         event.preventDefault();
         setDropdownState(false);
 
-        // Explicitly unlock and reveal Design System in navbar
+        // Explicitly unlock and reveal Design System SECTION and NAVBAR item
         AppState.isDesignSystemUnlocked = true;
+        if (designSystemSection) {
+          designSystemSection.style.display = '';
+        }
         if (designSystemNavItem) {
           designSystemNavItem.style.display = '';
         }
@@ -210,11 +221,14 @@
       });
     }
 
-    // Hide and lock Design System from navbar when any other link or logo is clicked
+    // Hide and lock Design System SECTION & NAVBAR when any other link or logo is clicked
     const hideDesignSystem = () => {
       AppState.isDesignSystemUnlocked = false;
       if (designSystemNavItem) {
         designSystemNavItem.style.display = 'none';
+      }
+      if (designSystemSection) {
+        designSystemSection.style.display = 'none';
       }
     };
 
@@ -733,6 +747,7 @@
     if (!sections.length || !navLinks.length) return;
 
     const designSystemNavItem = document.getElementById('nav-item-design-system');
+    const designSystemSection = document.getElementById('sistema-de-diseno');
 
     const setActiveLink = (currentId) => {
       // Dynamic visibility of Sistema de Diseño: ONLY visible if explicitly unlocked
@@ -740,13 +755,16 @@
         if (!AppState.isDesignSystemUnlocked) {
           // Guard: if traveling past or scrolling without explicit intent, keep hidden & do not highlight
           if (designSystemNavItem) designSystemNavItem.style.display = 'none';
+          if (designSystemSection) designSystemSection.style.display = 'none';
           return;
         }
         if (designSystemNavItem) designSystemNavItem.style.display = '';
+        if (designSystemSection) designSystemSection.style.display = '';
       } else {
         // Relock immediately when leaving or when in any regular section
         AppState.isDesignSystemUnlocked = false;
         if (designSystemNavItem) designSystemNavItem.style.display = 'none';
+        if (designSystemSection) designSystemSection.style.display = 'none';
       }
 
       navLinks.forEach((link) => {
