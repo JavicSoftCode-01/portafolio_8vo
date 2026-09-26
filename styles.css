@@ -440,8 +440,8 @@ html:not(.dark) .nav-developer-label {
 }
 
 .profile-avatar {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 3rem;
+  height: 3rem;
   border-radius: var(--radius-full);
   object-fit: cover;
   border: 1.5px solid var(--color-surface-bright);
@@ -3302,17 +3302,19 @@ html:not(.dark) body.design-system-active .site-footer {
 
 .footer-top-row {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-xl);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl) var(--space-md);
 }
 
 @media (min-width: 768px) {
   .footer-top-row {
     grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-xl);
   }
 }
 
 .footer-brand-col {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);

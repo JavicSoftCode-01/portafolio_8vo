@@ -57,11 +57,18 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/images/profile.jpg" fetchpriority="high">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-    rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  </noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  </noscript>
 
   <link rel="stylesheet" href="main.css">
   <link rel="stylesheet" href="styles.css">
@@ -207,7 +214,7 @@
             <div class="portrait-card">
               <img src="assets/images/profile.jpg"
                 alt="Retrato profesional de Eduardo Javier Quinteros Pacheco (JAVICSOFTCODE) — Developer Frontend, Backend, UI/UX"
-                class="portrait-img" width="440" height="440" loading="eager">
+                class="portrait-img" width="440" height="440" loading="eager" fetchpriority="high">
 
               <div class="floating-chip chip-experience" aria-label="Más de 4 años de experiencia profesional">
                 <div class="chip-icon-box" aria-hidden="true">
@@ -1489,7 +1496,7 @@
               <span class="pulse-ring"></span>
               <span class="pulse-core"></span>
             </span>
-            <span class="availability-status">Disponible para nuevos proyectos &amp; consultoría (2026)</span>
+            <span class="availability-status">Disponible para nuevos proyectos &amp; consultoría</span>
           </div>
         </div>
 
