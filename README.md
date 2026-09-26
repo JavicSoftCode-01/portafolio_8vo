@@ -1,45 +1,117 @@
-# Eduardo Javier Quinteros Pacheco (JSC / JAVICSOFTCODE) — Portfolio & Design System
+# Portafolio Profesional — Eduardo Javier Quinteros Pacheco (JSC)
 
-Plataforma web profesional para exhibición de proyectos de desarrollo backend, arquitecturas de APIs y soluciones full-stack. Integra directrices de accesibilidad WCAG 2.2 AA, rendimiento optimizado y sistema de tokens centralizado.
+Plataforma web personal y portafolio interactivo de **Eduardo Javier Quinteros Pacheco** (**JAVICSOFTCODE / JSC**), desarrollado como vitrina profesional para exhibir experiencia en desarrollo Backend, ingeniería Full-Stack, arquitecturas de APIs y diseño interactivo UI/UX.
 
-## Arquitectura de Archivos
+---
 
-```text
-portafolio_8vo/
-├── index.html        # Marcado semántico, landmarks ARIA y metadatos estructurados
-├── main.css          # Design tokens centralizados en :root (colores, fuentes, escalas)
-├── styles.css        # Reset, retículas, layouts adaptativos y estilos de componentes
-├── app.js            # Controladores interactivos, filtrado, accesibilidad y estado de tema
-├── README.md         # Especificación técnica del sistema
-└── .gitignore        # Exclusiones de control de versiones
-```
+## 📌 Propósito del Proyecto
 
-## Especificación del Sistema de Diseño
+El objetivo principal de este proyecto es comunicar de forma clara, moderna y estructurada las competencias técnicas, la filosofía de ingeniería de software y la calidad de construcción en soluciones digitales. Diseñado bajo el principio de cero dependencias externas de frameworks pesados, el portafolio demuestra dominio nativo de las tecnologías fundamentales de la web moderna, accesibilidad universal y sistemas de diseño consistentes.
 
-### 1. Sistema Cromático
-- **Primary**: Indigo/Violet (`#6366F1`, `#4F46E5`, `#818CF8`, `#C0C1FF`) — Jerarquía principal y acciones dominantes.
-- **Secondary**: Cyan / Teal (`#06B6D4`, `#4CD7F6`) — Énfasis complementario y telemetría visual.
-- **Support / Semantic**: Emerald (`#10B981`) para disponibilidad/éxito, Amber (`#F59E0B`) para estados transitorios, Coral (`#FFB4AB`) para errores.
-- **Surfaces & Elevations**: Escala tonal profunda (`#0A0E17`, `#0F131C`, `#181B25`, `#1C1F29`, `#262A34`, `#31353F`).
-- **Contraste mínimo**: 14.5:1 en textos primarios sobre fondo base, superando WCAG 2.2 nivel AAA.
+---
 
-### 2. Tipografía y Escalas
-- **Titulares**: Plus Jakarta Sans (600, 700, 800) — Tracking óptico ajustado (-0.03em a -0.015em).
-- **Cuerpo de texto**: Inter (400, 500, 600) — Lecturabilidad prolongada y espaciado proporcional.
-- **Datos técnicos y código**: JetBrains Mono (400, 500, 600) — Tablas, tags y microdatos.
+## 🧭 Estructura y Secciones del Portafolio
 
-### 3. Escala Geométrica y Retícula
-- **Escala de Espaciado**: Múltiplos basados en sistema geométrico de 8px (4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px, 96px, 128px).
-- **Retícula**: Retícula fluida de 12 columnas en desktop, 8 columnas en tablet y 4 columnas en mobile con márgenes de seguridad de 2rem y gutters de 1.5rem.
-- **Ancho máximo de contenedor**: 1200px para contenido estructurado, 680px para columnas de lectura técnica.
+El portafolio está concebido como una Single Page Application (SPA) con navegación fluida y organizada en las siguientes secciones temáticas:
 
-## Módulos y Componentes
+### 1. Inicio (`#inicio`)
+- **Propuesta de Valor**: Presentación concisa del enfoque en arquitecturas de servidor robustas combinadas con interfaces de usuario intuitivas.
+- **Indicador de Disponibilidad**: Estado laboral en vivo (*Disponible para proyectos como Developer Full-Stack*).
+- **Llamados a la Acción (CTA)**: Accesos directos para explorar proyectos y contactar inmediatamente.
+- **Tarjeta de Presentación**: Tarjeta visual con avatar profesional, insignia de especialidad y credencial de años de experiencia.
 
-- **Cabecera y Navegación**: Barra fija con desenfoque de fondo (`backdrop-filter: blur`), skip link para lectores de pantalla, enlaces de sección y conmutador de tema.
-- **Hero**: Presentación profesional con indicador de disponibilidad pulsante, propuesta de valor técnica, acciones directas y módulo visual con credenciales.
-- **Perfil & Métricas**: Narrativa profesional, micro-retícula de métricas clave (rendimiento, tokens, CLS) y panel bento de datos de contacto y especialidad.
-- **Matriz de Competencias**: Desglose por áreas (Frontend Architecture, UI/UX & Design Systems, Backend & Tooling) con barras de progreso accesibles y chips tecnológicos.
-- **Galería de Proyectos**: Tarjetas asimétricas con visualización en alta definición, metadata contextual, tags técnicos, enlaces a código/demo y filtrado dinámico en cliente.
-- **Sistema de Diseño (Vistas/Sección)**: Muestrarios en vivo de tokens de color con función de copiado al portapapeles, espécimen tipográfico, escala de espaciado y biblioteca de componentes atómicos.
-- **Formulario de Contacto**: Interfaz con etiquetas explícitas, validación de campos obligatorios, selector de asunto de proyecto, prevención de inyecciones y retroalimentación de estado.
-- **Pie de Página**: Enlaces a perfiles profesionales (GitHub, LinkedIn, Twitter/X, Dribbble), estado de disponibilidad y aviso de derechos.
+### 2. Sobre Mí (`#sobre-mi`) — // 01. Perfil & Filosofía
+- **Narrativa Profesional**: Reseña sobre origen, formación en Ingeniería de Software y trayectoria técnica.
+- **Métricas de Impacto**: Indicadores numéricos destacados (Años de experiencia con código, tipado estricto & clean code, resiliencia de APIs).
+- **Datos Clave (Panel Bento)**: Enfoque principal, ubicación y modalidad (Milagro, Guayas, Ecuador), stack preferido y pasiones tecnológicas.
+- **Filosofía**: Cita de compromiso: *"Comprometido y perseverante, nunca me rindo ante un problema lo enfrento, aprendo y lo resuelvo."*
+
+### 3. Matriz de Habilidades (`#habilidades`) — // 02. Competencias Técnicas
+- **Especialización Modular**:
+  - **Backend Architecture**: Node.js & Express, Python & Django, FastAPI, PostgreSQL, MySQL y tareas asíncronas con Celery.
+  - **Frontend & UI Development**: Interfaces reactivas en React, TypeScript, manipulación avanzada del DOM y visualización de datos con D3.js.
+  - **Ecosistema & Buenas Prácticas**: Modelos de Deep Learning con TensorFlow/Keras, datasets en CSV, metodologías ágiles (Scrum) y herramientas profesionales.
+- **Capacidades de Ingeniería**: Desglose de capacidades prácticas de alto impacto (diseño de APIs REST, autenticación/autorización, procesamiento de imágenes y túneles seguros con Ngrok).
+
+### 4. Proyectos Destacados (`#proyectos`) — // 03. Trabajos Seleccionados
+- **Casos de Estudio**:
+  - **NovaFin — Analytics Dashboard Fintech**: Plataforma financiera con dashboards analíticos, latencia optimizada y soporte multicurrency.
+  - **Aura — Token Studio & Design System**: Ecosistema completo de tokens de diseño, paleta cromática semántica y tipografía escalable.
+- **Detalle de Cada Proyecto**: Año de desarrollo, categoría técnica, resumen de solución, badges de tecnologías y enlaces directos a demos y repositorios.
+
+### 5. Sistema de Diseño en Vivo (`#sistema-de-diseno`)
+- **Módulo de Inspección Técnica**: Sección especializada accesible desde el menú de usuario en la barra de navegación.
+- **Tokens de Color**: Paletas semánticas completas (Primary, Secondary, Tertiary, Neutral, Semantic Support) con valores HEX, RGB, casos de uso y copiado interactivo en un clic.
+- **Jerarquía Tipográfica**: Muestrario de escalas tipográficas con Plus Jakarta Sans, Inter y JetBrains Mono.
+- **Retícula y Espaciado**: Visualización interactiva de la escala de 8 puntos estricta y densidades espaciales.
+- **Primitivas de Interfaz**: Botones, estados de interacción, badges y componentes base documentados.
+
+### 6. Contacto (`#contacto`) — // 04. Conectemos
+- **Formulario Interactivo**: Campos para nombre, correo profesional, tipo de proyecto y mensaje, con validaciones accesibles en tiempo real.
+- **Canales Directos**: Enlaces directos a correo electrónico (`javicsoftcode@gmail.com`) y mensajería instantánea (WhatsApp).
+- **Pie de Página**: Enlaces a perfiles en redes profesionales (GitHub, LinkedIn, Twitter/X, Dribbble) y año dinámico de actualización.
+
+---
+
+## ✨ Características de Diseño y Experiencia de Usuario
+
+- **Sistema Bitemático (Oscuro / Claro)**:
+  - Modo oscuro de alto contraste y baja fatiga visual por defecto.
+  - Modo claro armónico y luminoso con transición suave de variables cromáticas.
+  - Detección automática de la preferencia del sistema operativo (`prefers-color-scheme`) y persistencia mediante almacenamiento local (`localStorage`).
+- **Alternancia Tonal Dinámica entre Secciones**:
+  - Ritmo visual alternado entre fondos de superficie principal y fondos contrastantes para delimitar con claridad el inicio y fin de cada bloque temático.
+  - Adaptación cromática dinámica con transición fluida de 450ms al desplegar u ocultar el Sistema de Diseño.
+- **Accesibilidad Universal (A11y)**:
+  - Estructura semántica con landmarks HTML5 (`header`, `main`, `section`, `article`, `footer`).
+  - Navegación optimizada para lectores de pantalla con enlace de salto directo (`skip-link`) y anuncios en vivo (`aria-live`).
+  - Cumplimiento de ratios de contraste WCAG 2.2 AA (mínimo de 14.5:1 en elementos primarios).
+  - Respeto a las preferencias del usuario frente a animaciones (`prefers-reduced-motion: reduce`).
+- **Navegación Inteligente y ScrollSpy**:
+  - Detección precisa de la sección en pantalla durante el desplazamiento con actualización automática del menú de navegación.
+  - Ocultamiento inteligente del Sistema de Diseño si el usuario navega fuera de su alcance visual.
+
+---
+
+## 🛠️ Tecnologías Empleadas
+
+El proyecto está construido íntegramente con estándares web puros:
+
+- **HTML5**: Marcado semántico, metadatos SEO completos (Open Graph, Twitter Card) y datos estructurados Schema.org JSON-LD.
+- **CSS3 Moderno**: Vanilla CSS estructurado mediante diseño de tokens, Custom Properties nativas, retículas CSS Grid y Flexbox, sin dependencia de frameworks como Tailwind o Bootstrap.
+- **JavaScript Moderno (ES6+)**: Vanilla JS modular con arquitectura orientada a eventos, Intersection Observer para telemetría de scroll y API nativa de Clipboard.
+
+---
+
+## 🚀 Visualización Local
+
+Para visualizar el portafolio en un entorno local:
+
+1. Clonar o descargar el repositorio en tu máquina:
+   ```bash
+   git clone https://github.com/JavicSoftCode-01/portafolio_8vo.git
+   ```
+2. Acceder al directorio del proyecto:
+   ```bash
+   cd portafolio_8vo
+   ```
+3. Abrir `index.html` en el navegador web preferido, o utilizar un servidor estático local:
+   - **Con VS Code**: Clic derecho en `index.html` y seleccionar **Open with Live Server**.
+   - **Con Node.js / npx**:
+     ```bash
+     npx serve .
+     ```
+   - **Con Python**:
+     ```bash
+     python -m http.server 8000
+     ```
+
+---
+
+## 👤 Autor
+
+**Eduardo Javier Quinteros Pacheco**
+- **Alias profesional**: JAVICSOFTCODE (JSC)
+- **Perfil GitHub**: [@JavicSoftCode-01](https://github.com/JavicSoftCode-01)
+- **Email**: [javicsoftcode@gmail.com](mailto:javicsoftcode@gmail.com)
+- **Ubicación**: Milagro, Guayas, Ecuador

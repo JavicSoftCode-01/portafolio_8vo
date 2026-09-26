@@ -1,12 +1,8 @@
-/**
- * Eduardo Javier Quinteros Pacheco (JSC / JAVICSOFTCODE) — Application Logic (app.js)
- * Clean frontend architecture, scoped execution & A11y motion validation
- */
+
 
 (() => {
   'use strict';
 
-  // Application State Hub
   const AppState = {
     reducedMotion: false,
     theme: 'dark',
@@ -14,10 +10,6 @@
     hasArrivedAtDesignSystem: false
   };
 
-  /**
-   * Evaluates user motion preferences via matchMedia
-   * Listens for real-time operating system preference changes
-   */
   const initMotionPreferences = () => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     AppState.reducedMotion = motionQuery.matches;
@@ -30,11 +22,6 @@
     document.documentElement.dataset.reducedMotion = String(AppState.reducedMotion);
   };
 
-  /**
-   * Theme Controller (Dark / Light)
-   * Restores preference from localStorage or prefers-color-scheme
-   * Updates HTML class and aria-pressed on theme toggle button
-   */
   const initThemeController = () => {
     const themeToggleBtn = document.getElementById('theme-toggle');
     const storedTheme = localStorage.getItem('theme');
@@ -73,10 +60,6 @@
     }
   };
 
-  /**
-   * Mobile Navigation Drawer Controller
-   * Handles toggling, ARIA state, Escape key dismissal and link navigation
-   */
   const initMobileNavigation = () => {
     const menuToggleBtn = document.getElementById('menu-toggle');
     const primaryNav = document.getElementById('primary-nav');
@@ -99,14 +82,12 @@
       setMenuState(!isExpanded);
     });
 
-    // Close when clicking any nav link
     navLinks.forEach((link) => {
       link.addEventListener('click', () => {
         setMenuState(false);
       });
     });
 
-    // Close on Escape key press
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && primaryNav.classList.contains('is-open')) {
         setMenuState(false);
@@ -114,7 +95,6 @@
       }
     });
 
-    // Close when clicking outside header
     document.addEventListener('click', (event) => {
       const siteHeader = document.querySelector('.site-header');
       if (siteHeader && !siteHeader.contains(event.target) && primaryNav.classList.contains('is-open')) {
@@ -123,10 +103,6 @@
     });
   };
 
-  /**
-   * Profile Dropdown & Dynamic Design System Visibility Controller
-   * Handles avatar menu toggle, accessibility states, and navbar dynamic item revelation
-   */
   const initProfileDropdown = () => {
     const profileBtn = document.getElementById('profile-menu-btn');
     const profileMenu = document.getElementById('profile-dropdown-menu');
@@ -138,7 +114,6 @@
 
     if (!profileBtn || !profileMenu) return;
 
-    // Handle direct URL hash landing on #sistema-de-diseno
     if (window.location.hash === '#sistema-de-diseno') {
       AppState.isDesignSystemUnlocked = true;
       if (designSystemSection) designSystemSection.style.display = '';
@@ -160,14 +135,12 @@
       setDropdownState(!isExpanded);
     });
 
-    // Close when clicking outside
     document.addEventListener('click', (event) => {
       if (!profileMenu.contains(event.target) && !profileBtn.contains(event.target)) {
         setDropdownState(false);
       }
     });
 
-    // Close on Escape key press
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && profileBtn.getAttribute('aria-expanded') === 'true') {
         setDropdownState(false);
@@ -175,15 +148,14 @@
       }
     });
 
-    // Handle click on Design System in dropdown
     if (dropdownDesignSystemLink) {
       dropdownDesignSystemLink.addEventListener('click', (event) => {
         event.preventDefault();
         setDropdownState(false);
 
-        // Explicitly unlock and reveal Design System SECTION and NAVBAR item
         AppState.isDesignSystemUnlocked = true;
         AppState.hasArrivedAtDesignSystem = false;
+        document.body.classList.add('design-system-active');
         if (designSystemSection) {
           designSystemSection.style.display = '';
         }
@@ -191,7 +163,6 @@
           designSystemNavItem.style.display = '';
         }
 
-        // Set active link visually in nav
         navLinks.forEach((link) => {
           if (link.getAttribute('href') === '#sistema-de-diseno') {
             link.classList.add('active');
@@ -202,7 +173,6 @@
           }
         });
 
-        // Smooth scroll to section
         const targetSection = document.getElementById('sistema-de-diseno');
         if (targetSection) {
           targetSection.scrollIntoView({
@@ -221,7 +191,6 @@
           }
         }
 
-        // Arrival safety timeout (marks arrived once transit completes)
         setTimeout(() => {
           if (AppState.isDesignSystemUnlocked) {
             AppState.hasArrivedAtDesignSystem = true;
@@ -230,10 +199,10 @@
       });
     }
 
-    // Hide and lock Design System SECTION & NAVBAR when any other link or logo is clicked
     const hideDesignSystem = () => {
       AppState.isDesignSystemUnlocked = false;
       AppState.hasArrivedAtDesignSystem = false;
+      document.body.classList.remove('design-system-active');
       if (designSystemNavItem) {
         designSystemNavItem.style.display = 'none';
       }
@@ -253,11 +222,6 @@
     }
   };
 
-  /**
-   * Hero Visual Microinteractions
-   * Adds subtle 3D tilt perspective and parallax on floating chips
-   * Fully bypasses animation if user prefers reduced motion
-   */
   const initHeroMicrointeractions = () => {
     const heroVisual = document.getElementById('hero-visual-card');
     if (!heroVisual) return;
@@ -295,8 +259,8 @@
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
 
-        const rotateX = ((y - centerY) / centerY) * -4; // Max -4 to 4 deg
-        const rotateY = ((x - centerX) / centerX) * 4;  // Max -4 to 4 deg
+        const rotateX = ((y - centerY) / centerY) * -4; 
+        const rotateY = ((x - centerX) / centerX) * 4;  
 
         portraitCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
 
@@ -318,17 +282,11 @@
       resetTransformations();
     });
 
-    // Reset immediately if reduced motion is toggled at system level
     window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
       if (e.matches) resetTransformations();
     });
   };
 
-  /**
-   * Metrics Counting Animation (Sobre Mí)
-   * Progressive numeric interpolation using requestAnimationFrame and cubic-out easing
-   * Bypasses counting immediately if user prefers reduced motion
-   */
   const initMetricsCounter = () => {
     const metricValues = document.querySelectorAll('.metric-value[data-target]');
     if (!metricValues.length) return;
@@ -342,13 +300,13 @@
         return;
       }
 
-      const duration = 1200; // ms
+      const duration = 1200; 
       const startTime = performance.now();
 
       const updateFrame = (now) => {
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        // Cubic ease out
+        
         const easeOut = 1 - Math.pow(1 - progress, 3);
         const current = Math.floor(easeOut * target);
 
@@ -383,11 +341,6 @@
     }
   };
 
-  /**
-   * Sequential Progress Bars Animation (Habilidades)
-   * Staggered width transition when skills section enters viewport
-   * Instantly fills widths if prefers-reduced-motion is active
-   */
   const initSkillsProgressBars = () => {
     const skillsSection = document.getElementById('habilidades');
     const progressFills = document.querySelectorAll('.progress-fill[data-width]');
@@ -403,7 +356,7 @@
         } else {
           setTimeout(() => {
             fill.style.width = `${targetWidth}%`;
-          }, index * 75); // Staggered 75ms cascade
+          }, index * 75); 
         }
       });
     };
@@ -436,10 +389,6 @@
     });
   };
 
-  /**
-   * Dynamic Projects Filtering Controller
-   * Real-time client filtering by category with ARIA status updates and animated transitions
-   */
   const initProjectFilter = () => {
     const filterToolbar = document.getElementById('project-filters');
     const filterButtons = document.querySelectorAll('.filter-btn');
@@ -452,14 +401,12 @@
         const targetCategory = btn.getAttribute('data-filter');
         if (!targetCategory) return;
 
-        // Update active classes and ARIA pressed states
         filterButtons.forEach((b) => {
           const isSelected = b === btn;
           b.classList.toggle('active-filter', isSelected);
           b.setAttribute('aria-pressed', String(isSelected));
         });
 
-        // Filter cards with smooth opacity / display transition
         projectCards.forEach((card) => {
           const cardCategory = card.getAttribute('data-category');
           const isMatch = targetCategory === 'all' || cardCategory === targetCategory;
@@ -480,7 +427,7 @@
           if (isMatch) {
             card.hidden = false;
             card.style.display = 'grid';
-            // Trigger reflow for transition
+            
             requestAnimationFrame(() => {
               card.style.opacity = '1';
               card.style.transform = 'scale(1)';
@@ -500,10 +447,6 @@
     });
   };
 
-  /**
-   * Token Clipboard Copy Controller (Sistema de Diseño)
-   * Copies HEX values to clipboard and broadcasts status via ARIA live region
-   */
   const initTokenClipboard = () => {
     const copyButtons = document.querySelectorAll('.btn-copy-token[data-copy]');
     const a11yAnnouncer = document.getElementById('a11y-announcer');
@@ -513,7 +456,7 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(hexValue);
         } else {
-          // Fallback for non-secure contexts
+          
           const tempInput = document.createElement('input');
           tempInput.value = hexValue;
           document.body.appendChild(tempInput);
@@ -522,7 +465,6 @@
           document.body.removeChild(tempInput);
         }
 
-        // Visual Feedback on trigger button
         const originalHtml = buttonEl.innerHTML;
         buttonEl.innerHTML = `
           <span class="material-symbols-outlined copy-icon" aria-hidden="true" style="color: #10B981;">check</span>
@@ -530,7 +472,6 @@
         `;
         buttonEl.classList.add('btn-copied');
 
-        // Accessible Screen Reader Announcement
         if (a11yAnnouncer) {
           a11yAnnouncer.textContent = `Token de color ${hexValue} copiado al portapapeles.`;
         }
@@ -554,10 +495,6 @@
     });
   };
 
-  /**
-   * HTML Sanitization Utility
-   * Prevents XSS attacks before reflecting any user-supplied content into the DOM
-   */
   const escapeHtml = (str) => {
     if (typeof str !== 'string') return '';
     return str
@@ -568,10 +505,6 @@
       .replace(/'/g, '&#039;');
   };
 
-  /**
-   * Accessible Contact Form Controller
-   * Real-time client-side validation, anti-XSS sanitization, and state announcements
-   */
   const initContactForm = () => {
     const form = document.getElementById('contact-form');
     if (!form) return;
@@ -622,7 +555,6 @@
       let isValid = true;
       let firstInvalidField = null;
 
-      // Validate Name
       const nameVal = nameInput ? nameInput.value.trim() : '';
       if (!nameVal || nameVal.length < 2) {
         setFieldError(nameInput, nameError, 'Por favor, introduce tu nombre completo.');
@@ -632,7 +564,6 @@
         clearFieldError(nameInput, nameError);
       }
 
-      // Validate Email
       const emailVal = emailInput ? emailInput.value.trim() : '';
       if (!emailVal || !emailRegex.test(emailVal)) {
         setFieldError(emailInput, emailError, 'Introduce un correo profesional válido.');
@@ -642,7 +573,6 @@
         clearFieldError(emailInput, emailError);
       }
 
-      // Validate Message
       const messageVal = messageInput ? messageInput.value.trim() : '';
       if (!messageVal || messageVal.length < 10) {
         setFieldError(messageInput, messageError, 'El mensaje debe tener al menos 10 caracteres.');
@@ -660,10 +590,8 @@
         return;
       }
 
-      // Sanitize inputs
       const safeName = escapeHtml(nameVal);
 
-      // Simulate secure submission
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.querySelector('.btn-text').textContent = 'Enviando...';
@@ -693,10 +621,6 @@
     });
   };
 
-  /**
-   * Accessible Smooth Scrolling with Retained Focus Controller
-   * Handles keyboard focus transfer, URL hash synchronization, and screen-reader announcements
-   */
   const initSmoothScroll = () => {
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
     const a11yAnnouncer = document.getElementById('a11y-announcer');
@@ -711,27 +635,23 @@
 
         event.preventDefault();
 
-        // Respect user motion preference
         const scrollBehavior = AppState.reducedMotion ? 'auto' : 'smooth';
         targetEl.scrollIntoView({
           behavior: scrollBehavior,
           block: 'start'
         });
 
-        // Sync browser history state
         if (history.pushState) {
           history.pushState(null, '', targetId);
         } else {
           window.location.hash = targetId;
         }
 
-        // Transfer keyboard/screen reader focus securely
         if (!targetEl.hasAttribute('tabindex')) {
           targetEl.setAttribute('tabindex', '-1');
         }
         targetEl.focus({ preventScroll: true });
 
-        // Announce section navigation
         if (a11yAnnouncer) {
           const heading = targetEl.querySelector('h1, h2, h3') || targetEl;
           const sectionLabel = heading.textContent ? heading.textContent.trim() : targetId.replace('#', '');
@@ -741,10 +661,6 @@
     });
   };
 
-  /**
-   * Section Scroll Spy Controller
-   * Dynamically tracks active section during scroll and updates primary-nav active state
-   */
   const initScrollSpy = () => {
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = Array.from(navLinks)
@@ -761,9 +677,6 @@
     const proyectosSection = document.getElementById('proyectos');
     const contactoSection = document.getElementById('contacto');
 
-    /**
-     * Calculates what percentage of the viewport is occupied by an element
-     */
     const getViewportCoverageRatio = (element) => {
       if (!element) return 0;
       const rect = element.getBoundingClientRect();
@@ -776,7 +689,7 @@
 
     const setActiveLink = (currentId) => {
       if (AppState.isDesignSystemUnlocked) {
-        // Only evaluate threshold exits after the user has actually arrived at the section
+
         if (AppState.hasArrivedAtDesignSystem) {
           const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
           const contactoCoverage = getViewportCoverageRatio(contactoSection);
@@ -784,21 +697,25 @@
           if (proyectosCoverage > 0.80 || contactoCoverage > 0.80) {
             AppState.isDesignSystemUnlocked = false;
             AppState.hasArrivedAtDesignSystem = false;
+            document.body.classList.remove('design-system-active');
             if (designSystemNavItem) designSystemNavItem.style.display = 'none';
             if (designSystemSection) designSystemSection.style.display = 'none';
             currentId = proyectosCoverage > 0.80 ? 'proyectos' : 'contacto';
           } else {
+            document.body.classList.add('design-system-active');
             if (designSystemNavItem) designSystemNavItem.style.display = '';
             if (designSystemSection) designSystemSection.style.display = '';
             currentId = 'sistema-de-diseno';
           }
         } else {
-          // In transit towards Sistema de Diseño: keep open and active
+
+          document.body.classList.add('design-system-active');
           if (designSystemNavItem) designSystemNavItem.style.display = '';
           if (designSystemSection) designSystemSection.style.display = '';
           currentId = 'sistema-de-diseno';
         }
       } else {
+        document.body.classList.remove('design-system-active');
         if (designSystemNavItem) designSystemNavItem.style.display = 'none';
         if (designSystemSection) designSystemSection.style.display = 'none';
         if (currentId === 'sistema-de-diseno') {
@@ -819,7 +736,6 @@
       });
     };
 
-    // IntersectionObserver for performant, accurate section tracking
     const observerOptions = {
       root: null,
       rootMargin: '-20% 0px -65% 0px',
@@ -839,7 +755,6 @@
 
     sections.forEach((section) => observer.observe(section));
 
-    // Boundary fallback on scroll (top and bottom of page)
     window.addEventListener('scroll', () => {
       const scrollPos = window.scrollY + window.innerHeight;
       const fullHeight = document.documentElement.scrollHeight;
@@ -848,10 +763,10 @@
         const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
         const contactoCoverage = getViewportCoverageRatio(contactoSection);
 
-        // Only lock and hide if user scrolled > 80% into adjacent sections AFTER arriving
         if (proyectosCoverage > 0.80) {
           AppState.isDesignSystemUnlocked = false;
           AppState.hasArrivedAtDesignSystem = false;
+          document.body.classList.remove('design-system-active');
           if (designSystemNavItem) designSystemNavItem.style.display = 'none';
           if (designSystemSection) designSystemSection.style.display = 'none';
           setActiveLink('proyectos');
@@ -859,6 +774,7 @@
         } else if (contactoCoverage > 0.80) {
           AppState.isDesignSystemUnlocked = false;
           AppState.hasArrivedAtDesignSystem = false;
+          document.body.classList.remove('design-system-active');
           if (designSystemNavItem) designSystemNavItem.style.display = 'none';
           if (designSystemSection) designSystemSection.style.display = 'none';
           setActiveLink('contacto');
@@ -878,7 +794,6 @@
       }
     }, { passive: true });
 
-    // Immediate active state assignment upon clicking any nav link
     navLinks.forEach((link) => {
       link.addEventListener('click', () => {
         const href = link.getAttribute('href');
@@ -886,6 +801,8 @@
           const targetId = href.substring(1);
           if (targetId !== 'sistema-de-diseno') {
             AppState.isDesignSystemUnlocked = false;
+            AppState.hasArrivedAtDesignSystem = false;
+            document.body.classList.remove('design-system-active');
             if (designSystemNavItem) designSystemNavItem.style.display = 'none';
             if (designSystemSection) designSystemSection.style.display = 'none';
           }
@@ -895,10 +812,6 @@
     });
   };
 
-  /**
-   * Footer & Dynamic Metadata Controller
-   * Synchronizes dynamic year and back-to-top status
-   */
   const initFooter = () => {
     const yearSpan = document.getElementById('current-year');
     if (yearSpan) {
@@ -906,10 +819,6 @@
     }
   };
 
-  /**
-   * Main Application Lifecycle Bootstrap
-   * Safe execution guaranteed after DOM is fully parsed
-   */
   const initApp = () => {
     initMotionPreferences();
     initThemeController();
@@ -926,16 +835,10 @@
     initFooter();
   };
 
-  // Safe DOM ready execution
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initApp, { once: true });
   } else {
     initApp();
   }
 })();
-
-
-
-
-
 

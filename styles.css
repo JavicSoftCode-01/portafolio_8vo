@@ -1,9 +1,5 @@
-/* ==========================================================================
-   JAVICSOFTCODE (JSC) — Presentation & Base Styles (styles.css)
-   Universal reset, typography baseline, responsive grid & A11y helpers
-   ========================================================================== */
 
-/* --- 1. Universal Reset --- */
+
 *,
 *::before,
 *::after {
@@ -24,7 +20,6 @@ html:not(.dark) {
   scrollbar-color: rgba(79, 70, 229, 0.35) #f1f5f9;
 }
 
-/* Custom Fine Scrollbar (No generic buttons/arrows, theme-adaptive) */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -76,13 +71,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Text Selection */
 ::selection {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
 }
 
-/* Responsive Media Defaults */
 img,
 svg,
 video,
@@ -92,7 +85,6 @@ canvas {
   height: auto;
 }
 
-/* Remove default list and button styles */
 ul,
 ol {
   list-style: none;
@@ -117,9 +109,6 @@ a {
   text-decoration: none;
 }
 
-/* --- 2. Accessibility (A11y) Primitives --- */
-
-/* Skip Link: Invisible until focused by keyboard navigation */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -143,13 +132,11 @@ a {
   outline-offset: 2px;
 }
 
-/* Explicit Focus Rings */
 :focus-visible {
   outline: 2px solid var(--color-primary-400);
   outline-offset: 2px;
 }
 
-/* Screen Reader Only Utility */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -162,7 +149,6 @@ a {
   border: 0;
 }
 
-/* --- 3. Fluid Container & Structural Layout --- */
 .container {
   width: 100%;
   max-width: var(--max-width-content);
@@ -186,12 +172,10 @@ a {
   }
 }
 
-/* Reading Constraint Container */
 .container-text {
   max-width: var(--max-width-text);
 }
 
-/* --- 4. User Motion Preference Respect --- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -207,19 +191,16 @@ a {
   }
 }
 
-/* --- 5. Main Content Shell --- */
 main#main-content {
-  padding-top: 5rem; /* Offsets 80px fixed header */
+  padding-top: 5rem; 
   width: 100%;
   outline: none;
 }
 
-/* Accessible Scroll Anchoring & Fixed Header Offset */
 section[id] {
   scroll-margin-top: 5.75rem;
 }
 
-/* --- 6. Site Header & Navigation Component --- */
 .site-header {
   position: fixed;
   top: 0;
@@ -249,7 +230,6 @@ html:not(.dark) .site-header {
   gap: var(--space-md);
 }
 
-/* Brand Group & Monogram */
 .brand-group {
   display: flex;
   align-items: center;
@@ -305,7 +285,6 @@ html:not(.dark) .monogram-box {
   letter-spacing: -0.02em;
 }
 
-/* Desktop Navigation */
 .primary-nav {
   display: none;
 }
@@ -359,14 +338,12 @@ html:not(.dark) .nav-link[aria-current="page"] {
   border-color: rgba(79, 70, 229, 0.2);
 }
 
-/* Utility Header Actions */
 .header-actions {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
 }
 
-/* Theme Toggle Button */
 .theme-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -391,7 +368,6 @@ html:not(.dark) .nav-link[aria-current="page"] {
   transition: transform var(--transition-normal), opacity var(--transition-fast);
 }
 
-/* Icon visibility based on mode */
 html.dark .icon-light {
   display: inline-block;
   color: var(--color-secondary);
@@ -410,7 +386,6 @@ html:not(.dark) .icon-dark {
   color: var(--color-primary-600);
 }
 
-/* Professional Role Label (Developer JSC) */
 .nav-developer-label {
   display: none;
   font-family: var(--font-heading);
@@ -438,7 +413,6 @@ html:not(.dark) .nav-developer-label {
   text-decoration-color: var(--color-primary-600);
 }
 
-/* Profile Avatar Button & Dropdown Menu */
 .profile-dropdown-wrapper {
   position: relative;
   display: inline-flex;
@@ -592,7 +566,6 @@ html:not(.dark) .dropdown-item:focus-visible {
   color: var(--color-primary);
 }
 
-/* Mobile Menu Trigger & Responsive Drawer */
 .menu-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -627,7 +600,6 @@ html:not(.dark) .dropdown-item:focus-visible {
   }
 }
 
-/* Mobile Nav Drawer Adaptation (< 1024px) */
 @media (max-width: 1023px) {
   .primary-nav {
     position: fixed;
@@ -669,7 +641,6 @@ html:not(.dark) .dropdown-item:focus-visible {
   }
 }
 
-/* --- 7. Hero Section Component --- */
 .hero-section {
   position: relative;
   overflow: hidden;
@@ -684,7 +655,6 @@ html:not(.dark) .dropdown-item:focus-visible {
   }
 }
 
-/* Ambient Glow Blobs */
 .ambient-glow {
   position: absolute;
   border-radius: var(--radius-full);
@@ -710,7 +680,6 @@ html:not(.dark) .dropdown-item:focus-visible {
   background-color: rgba(76, 215, 246, 0.1);
 }
 
-/* 12-Column Asymmetric Grid Layout */
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -727,7 +696,6 @@ html:not(.dark) .dropdown-item:focus-visible {
   }
 }
 
-/* Left Narrative Column */
 .hero-content {
   display: flex;
   flex-direction: column;
@@ -740,7 +708,6 @@ html:not(.dark) .dropdown-item:focus-visible {
   }
 }
 
-/* Availability Pill */
 .availability-pill {
   display: inline-flex;
   align-items: center;
@@ -808,7 +775,6 @@ html:not(.dark) .availability-pill {
   font-weight: 600;
 }
 
-/* Impactful Headline */
 .hero-title {
   font-family: var(--font-heading);
   font-size: var(--text-headline-lg);
@@ -834,7 +800,6 @@ html:not(.dark) .availability-pill {
   color: var(--color-secondary);
 }
 
-/* Hero Description */
 .hero-description {
   font-family: var(--font-body);
   font-size: var(--text-body-lg);
@@ -844,7 +809,6 @@ html:not(.dark) .availability-pill {
   margin-bottom: var(--space-xl);
 }
 
-/* Action Button Cluster */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -906,7 +870,6 @@ html:not(.dark) .btn-secondary {
   color: var(--color-secondary);
 }
 
-/* Version Pill */
 .version-badge {
   display: inline-flex;
   align-items: center;
@@ -925,7 +888,6 @@ html:not(.dark) .btn-secondary {
   color: var(--color-primary);
 }
 
-/* Right Visual Studio Portrait Column */
 .hero-visual {
   position: relative;
   display: flex;
@@ -985,7 +947,6 @@ html:not(.dark) .portrait-card {
   filter: contrast(1.05);
 }
 
-/* Floating Glassmorphic Tags */
 .floating-chip {
   position: absolute;
   background-color: rgba(38, 42, 52, 0.92);
@@ -1005,7 +966,6 @@ html:not(.dark) .floating-chip {
   border-color: rgba(0, 0, 0, 0.1);
 }
 
-/* Experience Chip */
 .chip-experience {
   bottom: -1rem;
   left: -0.5rem;
@@ -1056,7 +1016,6 @@ html:not(.dark) .floating-chip {
   margin-top: var(--space-3xs);
 }
 
-/* Discipline Badge */
 .chip-discipline {
   top: -0.75rem;
   right: -0.5rem;
@@ -1085,7 +1044,6 @@ html:not(.dark) .floating-chip {
   font-weight: 600;
 }
 
-/* --- 8. Sobre Mí (About) Section Component --- */
 .about-section {
   position: relative;
   background-color: var(--color-surface-container-lowest);
@@ -1126,7 +1084,6 @@ html:not(.dark) .about-section {
   color: var(--color-on-surface);
 }
 
-/* Asymmetric 7/5 Grid */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1141,7 +1098,6 @@ html:not(.dark) .about-section {
   }
 }
 
-/* Left Narrative Column */
 .about-narrative {
   display: flex;
   flex-direction: column;
@@ -1168,7 +1124,6 @@ html:not(.dark) .about-section {
   color: var(--color-on-surface-variant);
 }
 
-/* Micro-Grid of Metrics (3 Columns) */
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1204,7 +1159,7 @@ html:not(.dark) .metric-card {
 .metric-value {
   display: block;
   font-family: var(--font-heading);
-  font-size: 1.875rem; /* 30px */
+  font-size: 1.875rem; 
   line-height: 2.25rem;
   letter-spacing: -0.02em;
   font-weight: 800;
@@ -1233,7 +1188,6 @@ html:not(.dark) .metric-card {
   letter-spacing: 0.04em;
 }
 
-/* Right Sidebar: Bento & Quote */
 .about-sidebar {
   display: flex;
   flex-direction: column;
@@ -1246,7 +1200,6 @@ html:not(.dark) .metric-card {
   }
 }
 
-/* Bento Card: Quick Facts */
 .bento-card {
   padding: var(--space-xl);
   border-radius: var(--radius-2xl);
@@ -1329,7 +1282,6 @@ html:not(.dark) .bento-header {
   flex-shrink: 0;
 }
 
-/* Quote Callout */
 .quote-callout {
   padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-xl);
@@ -1371,7 +1323,6 @@ html:not(.dark) .quote-text {
   font-weight: 500;
 }
 
-/* --- 9. Habilidades (Skills Matrix) Section Component --- */
 .skills-section {
   position: relative;
   background-color: var(--color-surface);
@@ -1395,7 +1346,6 @@ html:not(.dark) .quote-text {
   margin-top: var(--space-xs);
 }
 
-/* Responsive 3-Column Grid */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1403,7 +1353,6 @@ html:not(.dark) .quote-text {
   margin-top: var(--space-md);
 }
 
-/* Skills Card Shell */
 .skills-card {
   display: flex;
   flex-direction: column;
@@ -1438,7 +1387,6 @@ html:not(.dark) .skills-card {
   flex-direction: column;
 }
 
-/* Card Icon Box */
 .card-icon-box {
   width: 3rem;
   height: 3rem;
@@ -1484,7 +1432,6 @@ html:not(.dark) .skills-card {
   margin-bottom: var(--space-lg);
 }
 
-/* Progress Bars Group */
 .progress-list {
   display: flex;
   flex-direction: column;
@@ -1518,10 +1465,9 @@ html:not(.dark) .skills-card {
   font-weight: 700;
 }
 
-/* Progress Track & Fill */
 .progress-track {
   width: 100%;
-  height: 0.375rem; /* 6px */
+  height: 0.375rem; 
   border-radius: var(--radius-full);
   background-color: var(--color-surface-container-highest);
   overflow: hidden;
@@ -1547,7 +1493,6 @@ html:not(.dark) .skills-card {
   background-color: var(--color-tertiary);
 }
 
-/* Tech Badges Footer */
 .tech-chips-group {
   display: flex;
   flex-wrap: wrap;
@@ -1579,7 +1524,6 @@ html:not(.dark) .tech-chips-group {
   color: var(--color-on-surface);
 }
 
-/* --- Competencias Relevantes Panel --- */
 .competencies-panel {
   margin-top: var(--space-2xl);
   padding: var(--space-xl);
@@ -1789,7 +1733,6 @@ html:not(.dark) .competency-desc {
   color: var(--color-text-secondary);
 }
 
-/* --- 10. Proyectos Destacados (Projects) Section Component --- */
 .projects-section {
   position: relative;
   background-color: var(--color-surface-container-lowest);
@@ -1825,7 +1768,6 @@ html:not(.dark) .projects-section {
   }
 }
 
-/* Filter Toolbar */
 .filter-toolbar {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1873,14 +1815,12 @@ html:not(.dark) .filter-btn:hover {
   box-shadow: var(--shadow-sm);
 }
 
-/* Projects Stack */
 .projects-stack {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xl);
 }
 
-/* Project Card 12-Column Split */
 .project-card {
   display: grid;
   grid-template-columns: 1fr;
@@ -1907,7 +1847,6 @@ html:not(.dark) .project-card {
   }
 }
 
-/* Project Visual Column (7 Cols) */
 .project-visual-col {
   position: relative;
   overflow: hidden;
@@ -1939,7 +1878,6 @@ html:not(.dark) .project-card {
   transform: scale(1.02);
 }
 
-/* Project Details Column (5 Cols) */
 .project-details-col {
   padding: var(--space-xl);
   display: flex;
@@ -2014,7 +1952,6 @@ html:not(.dark) .project-card {
   margin-bottom: var(--space-lg);
 }
 
-/* Tech Tag Pills */
 .project-tags-group {
   display: flex;
   flex-wrap: wrap;
@@ -2032,7 +1969,6 @@ html:not(.dark) .project-card {
   font-weight: 500;
 }
 
-/* Action Links Group */
 .project-actions-row {
   display: flex;
   flex-wrap: wrap;
@@ -2085,14 +2021,14 @@ html:not(.dark) .project-actions-row {
   font-size: 1rem;
 }
 
-/* --- 11. Sistema de Diseño (Design System Guide) Section --- */
 .design-system-section {
   position: relative;
-  background-color: var(--color-surface-container-lowest);
+  background-color: var(--color-surface);
   padding-top: var(--space-xl);
   padding-bottom: var(--space-2xl);
   border-top: 1px solid rgba(255, 255, 255, 0.04);
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background-color 0.45s ease, border-color 0.45s ease;
 }
 
 html:not(.dark) .design-system-section {
@@ -2208,7 +2144,6 @@ html:not(.dark) .ds-metrics-box {
   background-color: var(--color-surface-bright);
 }
 
-/* Submodules Structure */
 .ds-submodule {
   display: flex;
   flex-direction: column;
@@ -2241,7 +2176,6 @@ html:not(.dark) .ds-metrics-box {
   max-width: var(--max-width-text);
 }
 
-/* Color Families & Swatches */
 .color-family-block {
   display: flex;
   flex-direction: column;
@@ -2386,7 +2320,6 @@ html:not(.dark) .swatch-card {
   line-height: var(--text-body-sm-lh);
 }
 
-/* Typography Hierarchy Panel */
 .type-scale-panel {
   display: flex;
   flex-direction: column;
@@ -2523,7 +2456,6 @@ html:not(.dark) .type-scale-panel {
   color: var(--color-on-surface-variant);
 }
 
-/* Spacing & Retícula Layout Grid */
 .spacing-layout-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -2663,7 +2595,6 @@ html:not(.dark) .grid-specimen-card {
   font-weight: 700;
 }
 
-/* Component Library Demos */
 .component-demo-box {
   display: flex;
   flex-direction: column;
@@ -2753,8 +2684,8 @@ html:not(.dark) .component-demo-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem; /* 44px */
-  height: 2.75rem; /* 44px */
+  width: 2.75rem; 
+  height: 2.75rem; 
   border-radius: var(--radius-lg);
   background-color: var(--color-surface-container);
   color: var(--color-on-surface);
@@ -2773,7 +2704,6 @@ html:not(.dark) .component-demo-box {
   line-height: var(--text-body-sm-lh);
 }
 
-/* Form Demo Styles */
 .demo-field-label {
   font-family: var(--font-code);
   font-size: var(--text-label-tech);
@@ -2824,7 +2754,6 @@ html:not(.dark) .component-demo-box {
   color: var(--color-error);
 }
 
-/* Badges & Status Split */
 .badges-status-split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -2930,12 +2859,13 @@ html:not(.dark) .component-demo-box {
   color: var(--color-outline);
 }
 
-/* --- 12. Contacto (Contact Section) Component --- */
 .contact-section {
   position: relative;
   background-color: var(--color-surface);
   padding-top: var(--space-xl);
   padding-bottom: var(--space-2xl);
+  border-top: 1px solid transparent;
+  transition: background-color 0.45s ease, border-color 0.45s ease;
 }
 
 @media (min-width: 1024px) {
@@ -2943,6 +2873,15 @@ html:not(.dark) .component-demo-box {
     padding-top: var(--space-xl);
     padding-bottom: var(--space-3xl);
   }
+}
+
+body.design-system-active .contact-section {
+  background-color: var(--color-surface-container-lowest);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+html:not(.dark) body.design-system-active .contact-section {
+  border-top-color: rgba(0, 0, 0, 0.06);
 }
 
 .contact-card-shell {
@@ -2975,7 +2914,6 @@ html:not(.dark) .contact-card-shell {
   }
 }
 
-/* Left Contact Info Column */
 .contact-info-col {
   display: flex;
   flex-direction: column;
@@ -3013,8 +2951,8 @@ html:not(.dark) .contact-card-shell {
 }
 
 .channel-icon-box {
-  width: 2.75rem; /* 44px */
-  height: 2.75rem; /* 44px */
+  width: 2.75rem; 
+  height: 2.75rem; 
   border-radius: var(--radius-lg);
   background-color: var(--color-surface-container-high);
   display: flex;
@@ -3066,7 +3004,6 @@ html:not(.dark) .contact-card-shell {
   color: var(--color-on-surface);
 }
 
-/* Response Guarantee Badge */
 .response-guarantee-badge {
   padding: var(--space-md);
   border-radius: var(--radius-xl);
@@ -3105,7 +3042,6 @@ html:not(.dark) .response-guarantee-badge {
   color: var(--color-on-surface-variant);
 }
 
-/* Right Form Column */
 .contact-form-col {
   background-color: var(--color-surface-container-low);
   padding: var(--space-lg);
@@ -3170,7 +3106,7 @@ html:not(.dark) .contact-form-col {
 }
 
 .form-input {
-  height: 2.75rem; /* 44px WCAG */
+  height: 2.75rem; 
   padding: 0 var(--space-md);
   border-radius: var(--radius-md);
   background-color: var(--color-surface-container-highest);
@@ -3210,7 +3146,6 @@ html:not(.dark) .contact-form-col {
   display: block;
 }
 
-/* Custom Styled Select */
 .select-wrapper {
   position: relative;
   width: 100%;
@@ -3252,7 +3187,6 @@ html:not(.dark) .contact-form-col {
   font-size: 1.25rem;
 }
 
-/* Message Textarea */
 .form-textarea {
   padding: var(--space-md);
   border-radius: var(--radius-md);
@@ -3276,7 +3210,6 @@ html:not(.dark) .contact-form-col {
   outline-offset: 1px;
 }
 
-/* Form Footer Row */
 .form-footer-row {
   display: flex;
   flex-direction: column;
@@ -3312,7 +3245,6 @@ html:not(.dark) .contact-form-col {
   color: var(--color-secondary);
 }
 
-/* Feedback Confirmation Banner */
 .form-feedback-banner {
   padding: var(--space-md);
   border-radius: var(--radius-md);
@@ -3342,18 +3274,25 @@ html:not(.dark) .contact-form-col {
   display: none !important;
 }
 
-/* ==========================================================================
-   13. PIE DE PÁGINA (FOOTER COMPONENT)
-   ========================================================================== */
 .site-footer {
   position: relative;
   background-color: var(--color-surface-container-lowest);
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   padding-top: var(--space-2xl);
   padding-bottom: var(--space-xl);
+  transition: background-color 0.45s ease, border-color 0.45s ease;
 }
 
 html:not(.dark) .site-footer {
+  border-top-color: rgba(0, 0, 0, 0.06);
+}
+
+body.design-system-active .site-footer {
+  background-color: var(--color-surface);
+  border-top-color: rgba(255, 255, 255, 0.04);
+}
+
+html:not(.dark) body.design-system-active .site-footer {
   border-top-color: rgba(0, 0, 0, 0.06);
 }
 
@@ -3363,7 +3302,6 @@ html:not(.dark) .site-footer {
   gap: var(--space-xl);
 }
 
-/* Top Row: Columns */
 .footer-top-row {
   display: grid;
   grid-template-columns: 1fr;
@@ -3376,7 +3314,6 @@ html:not(.dark) .site-footer {
   }
 }
 
-/* Brand Column */
 .footer-brand-col {
   display: flex;
   flex-direction: column;
@@ -3465,7 +3402,6 @@ html:not(.dark) .footer-monogram {
   font-weight: 500;
 }
 
-/* Nav Column */
 .footer-nav-col {
   display: flex;
   flex-direction: column;
@@ -3520,7 +3456,6 @@ html:not(.dark) .footer-monogram {
   padding-left: var(--space-2xs);
 }
 
-/* Social Column */
 .footer-social-col {
   display: flex;
   flex-direction: column;
@@ -3572,7 +3507,6 @@ html:not(.dark) .footer-monogram {
   display: block;
 }
 
-/* Bottom Bar: Copyright & Standards */
 .footer-bottom-bar {
   display: flex;
   flex-direction: column;
@@ -3643,9 +3577,6 @@ html:not(.dark) .badge-tech-pill {
   font-size: 1rem;
 }
 
-/* ==========================================================================
-   14. PULIDO RESPONSIVO (< 480PX MOBILE SCREENS)
-   ========================================================================== */
 @media (max-width: 480px) {
   .container {
     padding-left: var(--space-md);
@@ -3704,9 +3635,6 @@ html:not(.dark) .badge-tech-pill {
   }
 }
 
-/* ==========================================================================
-   15. PANTALLAS ULTRA-ANCHAS (>= 1600PX)
-   ========================================================================== */
 @media (min-width: 1600px) {
   .container {
     max-width: 1360px;
@@ -3716,10 +3644,4 @@ html:not(.dark) .badge-tech-pill {
     max-width: 720px;
   }
 }
-
-
-
-
-
-
 
