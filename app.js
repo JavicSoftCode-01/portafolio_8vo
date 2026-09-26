@@ -748,23 +748,46 @@
 
     const designSystemNavItem = document.getElementById('nav-item-design-system');
     const designSystemSection = document.getElementById('sistema-de-diseno');
+    const proyectosSection = document.getElementById('proyectos');
+    const contactoSection = document.getElementById('contacto');
+
+    /**
+     * Calculates what percentage of the viewport is occupied by an element
+     */
+    const getViewportCoverageRatio = (element) => {
+      if (!element) return 0;
+      const rect = element.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const visibleTop = Math.max(0, rect.top);
+      const visibleBottom = Math.min(vh, rect.bottom);
+      const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+      return vh > 0 ? visibleHeight / vh : 0;
+    };
 
     const setActiveLink = (currentId) => {
-      // Dynamic visibility of Sistema de Diseño: ONLY visible if explicitly unlocked
-      if (currentId === 'sistema-de-diseno') {
-        if (!AppState.isDesignSystemUnlocked) {
-          // Guard: if traveling past or scrolling without explicit intent, keep hidden & do not highlight
+      if (AppState.isDesignSystemUnlocked) {
+        // While unlocked, verify if adjacent sections occupy > 80% of viewport
+        const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
+        const contactoCoverage = getViewportCoverageRatio(contactoSection);
+
+        // Only hide and lock if adjacent section visibility exceeds 80%
+        if (proyectosCoverage > 0.80 || contactoCoverage > 0.80) {
+          AppState.isDesignSystemUnlocked = false;
           if (designSystemNavItem) designSystemNavItem.style.display = 'none';
           if (designSystemSection) designSystemSection.style.display = 'none';
-          return;
+          currentId = proyectosCoverage > 0.80 ? 'proyectos' : 'contacto';
+        } else {
+          // Preserve Sistema de Diseño visible and active while user browses around it
+          if (designSystemNavItem) designSystemNavItem.style.display = '';
+          if (designSystemSection) designSystemSection.style.display = '';
+          currentId = 'sistema-de-diseno';
         }
-        if (designSystemNavItem) designSystemNavItem.style.display = '';
-        if (designSystemSection) designSystemSection.style.display = '';
       } else {
-        // Relock immediately when leaving or when in any regular section
-        AppState.isDesignSystemUnlocked = false;
         if (designSystemNavItem) designSystemNavItem.style.display = 'none';
         if (designSystemSection) designSystemSection.style.display = 'none';
+        if (currentId === 'sistema-de-diseno') {
+          return;
+        }
       }
 
       navLinks.forEach((link) => {
@@ -802,13 +825,35 @@
       const scrollPos = window.scrollY + window.innerHeight;
       const fullHeight = document.documentElement.scrollHeight;
 
+      if (AppState.isDesignSystemUnlocked) {
+        const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
+        const contactoCoverage = getViewportCoverageRatio(contactoSection);
+
+        // Only lock and hide if user scrolled > 80% into adjacent sections
+        if (proyectosCoverage > 0.80) {
+          AppState.isDesignSystemUnlocked = false;
+          if (designSystemNavItem) designSystemNavItem.style.display = 'none';
+          if (designSystemSection) designSystemSection.style.display = 'none';
+          setActiveLink('proyectos');
+          return;
+        } else if (contactoCoverage > 0.80) {
+          AppState.isDesignSystemUnlocked = false;
+          if (designSystemNavItem) designSystemNavItem.style.display = 'none';
+          if (designSystemSection) designSystemSection.style.display = 'none';
+          setActiveLink('contacto');
+          return;
+        }
+      }
+
       if (window.scrollY < 120) {
-        AppState.isDesignSystemUnlocked = false;
-        setActiveLink(sections[0].id);
+        if (!AppState.isDesignSystemUnlocked) {
+          setActiveLink(sections[0].id);
+        }
       } else if (scrollPos >= fullHeight - 60) {
-        AppState.isDesignSystemUnlocked = false;
-        const lastSection = sections[sections.length - 1];
-        if (lastSection) setActiveLink(lastSection.id);
+        if (!AppState.isDesignSystemUnlocked) {
+          const lastSection = sections[sections.length - 1];
+          if (lastSection) setActiveLink(lastSection.id);
+        }
       }
     }, { passive: true });
 
@@ -821,6 +866,7 @@
           if (targetId !== 'sistema-de-diseno') {
             AppState.isDesignSystemUnlocked = false;
             if (designSystemNavItem) designSystemNavItem.style.display = 'none';
+            if (designSystemSection) designSystemSection.style.display = 'none';
           }
           setActiveLink(targetId);
         }
