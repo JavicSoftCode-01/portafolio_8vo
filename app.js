@@ -58,6 +58,27 @@
     }
   };
 
+  const hideDesignSystem = (cleanHash = true) => {
+    AppState.isDesignSystemUnlocked = false;
+    AppState.hasArrivedAtDesignSystem = false;
+    document.body.classList.remove('design-system-active');
+    const designSystemNavItem = document.getElementById('nav-item-design-system');
+    const designSystemSection = document.getElementById('sistema-de-diseno');
+    if (designSystemNavItem) designSystemNavItem.style.display = 'none';
+    if (designSystemSection) designSystemSection.style.display = 'none';
+    try {
+      localStorage.removeItem('jsc_design_system_unlocked');
+      sessionStorage.removeItem('jsc_design_system_unlocked');
+    } catch (_) {}
+    if (cleanHash && window.location.hash === '#sistema-de-diseno') {
+      if (history.replaceState) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } else {
+        window.location.hash = '';
+      }
+    }
+  };
+
   const initMobileNavigation = () => {
     const menuToggleBtn = document.getElementById('menu-toggle');
     const primaryNav = document.getElementById('primary-nav');
@@ -69,6 +90,10 @@
       menuToggleBtn.setAttribute('aria-expanded', String(isOpen));
       menuToggleBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
       if (isOpen) {
+        const designSystemNavItem = document.getElementById('nav-item-design-system');
+        if (designSystemNavItem) {
+          designSystemNavItem.style.display = AppState.isDesignSystemUnlocked ? '' : 'none';
+        }
         primaryNav.classList.add('is-open');
       } else {
         primaryNav.classList.remove('is-open');
@@ -113,10 +138,11 @@
     if (!profileBtn || !profileMenu) return;
 
     if (window.location.hash === '#sistema-de-diseno') {
-      AppState.isDesignSystemUnlocked = true;
-      if (designSystemSection) designSystemSection.style.display = '';
-      if (designSystemNavItem) designSystemNavItem.style.display = '';
+      if (history.replaceState) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
     }
+    hideDesignSystem(false);
 
     const setDropdownState = (isOpen) => {
       profileBtn.setAttribute('aria-expanded', String(isOpen));
@@ -161,6 +187,10 @@
           designSystemNavItem.style.display = '';
         }
 
+        try {
+          sessionStorage.setItem('jsc_design_system_unlocked', 'true');
+        } catch (_) {}
+
         navLinks.forEach((link) => {
           if (link.getAttribute('href') === '#sistema-de-diseno') {
             link.classList.add('active');
@@ -197,26 +227,14 @@
       });
     }
 
-    const hideDesignSystem = () => {
-      AppState.isDesignSystemUnlocked = false;
-      AppState.hasArrivedAtDesignSystem = false;
-      document.body.classList.remove('design-system-active');
-      if (designSystemNavItem) {
-        designSystemNavItem.style.display = 'none';
-      }
-      if (designSystemSection) {
-        designSystemSection.style.display = 'none';
-      }
-    };
-
     navLinks.forEach((link) => {
       if (link.getAttribute('href') !== '#sistema-de-diseno') {
-        link.addEventListener('click', hideDesignSystem);
+        link.addEventListener('click', () => hideDesignSystem(true));
       }
     });
 
     if (brandLink) {
-      brandLink.addEventListener('click', hideDesignSystem);
+      brandLink.addEventListener('click', () => hideDesignSystem(true));
     }
   };
 
@@ -628,6 +646,10 @@
         const targetId = link.getAttribute('href');
         if (!targetId || targetId === '#') return;
 
+        if (targetId !== '#sistema-de-diseno') {
+          hideDesignSystem(false);
+        }
+
         const targetEl = document.querySelector(targetId);
         if (!targetEl) return;
 
@@ -686,38 +708,52 @@
       return vh > 0 ? visibleHeight / vh : 0;
     };
 
+    const checkDesignSystemVisibility = () => {
+      if (!AppState.isDesignSystemUnlocked || !AppState.hasArrivedAtDesignSystem || !designSystemSection) {
+        return;
+      }
+
+      const rect = designSystemSection.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const isMobile = window.innerWidth < 768;
+
+      if (isMobile) {
+        if (rect.bottom <= 0 || rect.top >= vh) {
+          hideDesignSystem(true);
+          const targetId = rect.bottom <= 0 ? 'contacto' : 'certificaciones';
+          setActiveLink(targetId);
+        }
+      } else {
+        const visibleTop = Math.max(0, rect.top);
+        const visibleBottom = Math.min(vh, rect.bottom);
+        const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+        const ratio = vh > 0 && rect.height > 0 ? visibleHeight / Math.min(vh, rect.height) : 0;
+        const certificacionesCoverage = getViewportCoverageRatio(certificacionesSection);
+        const contactoCoverage = getViewportCoverageRatio(contactoSection);
+
+        if (ratio < 0.19 || certificacionesCoverage > 0.80 || contactoCoverage > 0.80) {
+          hideDesignSystem(true);
+          const targetId = (contactoCoverage > 0.80 || rect.bottom <= vh * 0.2) ? 'contacto' : 'certificaciones';
+          setActiveLink(targetId);
+        }
+      }
+    };
+
     const setActiveLink = (currentId) => {
       if (AppState.isDesignSystemUnlocked) {
-
         if (AppState.hasArrivedAtDesignSystem) {
-          const certificacionesCoverage = getViewportCoverageRatio(certificacionesSection);
-          const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
-          const contactoCoverage = getViewportCoverageRatio(contactoSection);
-
-          if (certificacionesCoverage > 0.80 || proyectosCoverage > 0.80 || contactoCoverage > 0.80) {
-            AppState.isDesignSystemUnlocked = false;
-            AppState.hasArrivedAtDesignSystem = false;
-            document.body.classList.remove('design-system-active');
-            if (designSystemNavItem) designSystemNavItem.style.display = 'none';
-            if (designSystemSection) designSystemSection.style.display = 'none';
-            currentId = contactoCoverage > 0.80 ? 'contacto' : (certificacionesCoverage > 0.80 ? 'certificaciones' : 'proyectos');
-          } else {
-            document.body.classList.add('design-system-active');
-            if (designSystemNavItem) designSystemNavItem.style.display = '';
-            if (designSystemSection) designSystemSection.style.display = '';
+          checkDesignSystemVisibility();
+          if (AppState.isDesignSystemUnlocked) {
             currentId = 'sistema-de-diseno';
           }
         } else {
-
           document.body.classList.add('design-system-active');
           if (designSystemNavItem) designSystemNavItem.style.display = '';
           if (designSystemSection) designSystemSection.style.display = '';
           currentId = 'sistema-de-diseno';
         }
       } else {
-        document.body.classList.remove('design-system-active');
-        if (designSystemNavItem) designSystemNavItem.style.display = 'none';
-        if (designSystemSection) designSystemSection.style.display = 'none';
+        hideDesignSystem(false);
         if (currentId === 'sistema-de-diseno') {
           return;
         }
@@ -760,35 +796,7 @@
       const fullHeight = document.documentElement.scrollHeight;
 
       if (AppState.isDesignSystemUnlocked && AppState.hasArrivedAtDesignSystem) {
-        const certificacionesCoverage = getViewportCoverageRatio(certificacionesSection);
-        const proyectosCoverage = getViewportCoverageRatio(proyectosSection);
-        const contactoCoverage = getViewportCoverageRatio(contactoSection);
-
-        if (certificacionesCoverage > 0.80) {
-          AppState.isDesignSystemUnlocked = false;
-          AppState.hasArrivedAtDesignSystem = false;
-          document.body.classList.remove('design-system-active');
-          if (designSystemNavItem) designSystemNavItem.style.display = 'none';
-          if (designSystemSection) designSystemSection.style.display = 'none';
-          setActiveLink('certificaciones');
-          return;
-        } else if (proyectosCoverage > 0.80) {
-          AppState.isDesignSystemUnlocked = false;
-          AppState.hasArrivedAtDesignSystem = false;
-          document.body.classList.remove('design-system-active');
-          if (designSystemNavItem) designSystemNavItem.style.display = 'none';
-          if (designSystemSection) designSystemSection.style.display = 'none';
-          setActiveLink('proyectos');
-          return;
-        } else if (contactoCoverage > 0.80) {
-          AppState.isDesignSystemUnlocked = false;
-          AppState.hasArrivedAtDesignSystem = false;
-          document.body.classList.remove('design-system-active');
-          if (designSystemNavItem) designSystemNavItem.style.display = 'none';
-          if (designSystemSection) designSystemSection.style.display = 'none';
-          setActiveLink('contacto');
-          return;
-        }
+        checkDesignSystemVisibility();
       }
 
       if (window.scrollY < 120) {
@@ -809,11 +817,7 @@
         if (href && href.startsWith('#')) {
           const targetId = href.substring(1);
           if (targetId !== 'sistema-de-diseno') {
-            AppState.isDesignSystemUnlocked = false;
-            AppState.hasArrivedAtDesignSystem = false;
-            document.body.classList.remove('design-system-active');
-            if (designSystemNavItem) designSystemNavItem.style.display = 'none';
-            if (designSystemSection) designSystemSection.style.display = 'none';
+            hideDesignSystem(false);
           }
           setActiveLink(targetId);
         }
