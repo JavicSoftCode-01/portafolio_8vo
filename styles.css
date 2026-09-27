@@ -919,7 +919,7 @@ html:not(.dark) .btn-secondary {
 }
 
 .version-icon {
-  font-size: 0.875rem;
+  font-size: 1.5rem;
   color: var(--color-primary);
 }
 
@@ -1815,7 +1815,7 @@ html:not(.dark) .competency-card:hover {
 }
 
 .competency-icon-box .material-symbols-outlined {
-  font-size: 1.35rem;
+  font-size: 1.5rem;
 }
 
 .icon-box-api {
@@ -2193,7 +2193,7 @@ html:not(.dark) .project-actions-row {
 }
 
 .action-icon {
-  font-size: 1rem;
+  font-size: 1.5rem;
 }
 
 .badge-mini-cert {
