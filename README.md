@@ -89,28 +89,49 @@ El proyecto está construido íntegramente con estándares web puros:
 
 ---
 
-## 🚀 Visualización Local
+## 🚀 Instalación y Visualización Local
 
-Para visualizar el portafolio en un entorno local:
+Este proyecto **no requiere instalación de dependencias (`npm install`), variables de entorno ni paso de compilación (build)** — está construido con HTML5, CSS3 y JavaScript ES6+ puros.
 
-1. Clonar o descargar el repositorio en tu máquina:
-   ```bash
-   git clone https://github.com/JavicSoftCode-01/portafolio_8vo.git
-   ```
-2. Acceder al directorio del proyecto:
-   ```bash
-   cd portafolio_8vo
-   ```
-3. Abrir `index.html` en el navegador web preferido, o utilizar un servidor estático local:
-   - **Con VS Code**: Clic derecho en `index.html` y seleccionar **Open with Live Server**.
-   - **Con Node.js / npx**:
-     ```bash
-     npx serve .
-     ```
-   - **Con Python**:
-     ```bash
-     python -m http.server 8000
-     ```
+### Requisitos Previos
+- **Git** instalado (para clonar el repositorio).
+- Navegador web moderno (Chrome, Edge, Firefox, Safari).
+- *Opcional* (para servir con HTTP local): **Node.js**, **Python 3** o extensión **Live Server** en VS Code.
+
+### Paso 1: Clonar el Repositorio
+```bash
+git clone https://github.com/JavicSoftCode-01/portafolio_8vo.git
+cd portafolio_8vo
+```
+
+### Paso 2: Ejecutar Localmente
+Elige cualquiera de las siguientes opciones:
+
+- **Opción A — Directa (sin servidor):** abre `index.html` directamente en tu navegador.
+- **Opción B — VS Code Live Server:** clic derecho en `index.html` → **Open with Live Server**.
+- **Opción C — Node.js (`npx`):**
+  ```bash
+  npx serve .
+  ```
+  > Abre la URL indicada en terminal (por defecto `http://localhost:3000`).
+- **Opción D — Python 3:**
+  ```bash
+  python -m http.server 8000
+  ```
+  > Abre `http://localhost:8000` en tu navegador.
+
+### Despliegue Estático
+Compatible directamente sin compilación con **GitHub Pages**, **Vercel** o **Netlify**:
+- **Directorio raíz / salida:** `.`
+- **Comando de build:** *(ninguno)*
+- **Variables de entorno:** *(ninguna)*
+
+### Estructura de Archivos
+- `index.html` — Página principal SPA y metadatos SEO/JSON-LD.
+- `app.js` — Lógica interactiva, ScrollSpy, tema oscuro/claro y portapapeles.
+- `main.css` / `styles.css` — Tokens de diseño, temas y estilos responsivos.
+- `assets/` — Recursos gráficos del sitio (incluye `assets/icons/` con 22 iconos `.svg` de tecnologías).
+- `sitemap.xml` / `robots.txt` / `site.webmanifest` / `favicon.ico` — SEO, indexación y manifiesto web.
 
 ---
 
